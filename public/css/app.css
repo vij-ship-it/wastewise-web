@@ -64,3 +64,17 @@ body { background: var(--bs-tertiary-bg); font-family: system-ui, -apple-system,
   body { background: #fff; }
   .card { box-shadow: none; break-inside: avoid; }
 }
+
+/* simulation lab */
+.sim-badge { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-weight: 700; letter-spacing: .05em; }
+[data-bs-theme="dark"] .sim-badge { background: #422006; color: #fcd34d; }
+.sim-tabs .nav-link { border-radius: 999px; color: var(--bs-body-color); }
+.sim-tabs .nav-link.active { background: var(--ww-green); color: #fff; }
+.sim-controls { position: sticky; top: 12px; }
+.sim-val { font-weight: 700; color: var(--ww-green); }
+.kpi-hero { background: var(--ww-green-soft); border-color: var(--ww-green); }
+.day-card .day-vs { border-left: 3px solid var(--bs-border-color); padding-left: 12px; }
+.q-canvas { width: 100%; height: 300px; display: block; }
+.sim-limit { background: #fffbeb; border-color: #f59e0b; }
+[data-bs-theme="dark"] .sim-limit { background: #2a1d05; }
+@media (max-width: 991px) { .sim-controls { position: static; } }

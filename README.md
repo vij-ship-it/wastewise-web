@@ -5,7 +5,7 @@
 Everything runs **on your laptop**: a small Node.js server, a local SQLite database file and face recognition that runs inside the browser using the laptop webcam. No cloud account and no internet connection are needed once it's installed.
 
 RVCE Experiential Learning project, Sustainability & Environment theme.
-Team: Owais Sabir, Lakshya Sinha, Kaveesha Goyal, Vinayak Basavaraj Hokrani, Aditya Raj Ishwar.
+Team: Vijaysurya B S (1RV25EC239), Vinayak Basavaraj Hokrani (1RV25EC240), Sudhanva Rao CA (1RV25EC216), Anukruth M L (RVCE26BCS826).
 
 ---
 
@@ -66,6 +66,7 @@ Change the admin password in **Admin → Settings** before using it for real.
 | Admin dashboard | <http://localhost:3000/admin> | Mess warden / admin |
 | Gate face scanner | <http://localhost:3000/scanner> | Laptop at the mess entrance |
 | Public sustainability dashboard | <http://localhost:3000/sustainability> | Anyone, no login |
+| Simulation lab | <http://localhost:3000/simulation> | Demo for evaluators, no login (simulated data) |
 
 ---
 
@@ -134,6 +135,16 @@ The poster describes an IR beam sensor at the door. That's supported as an extra
 
 ---
 
+## Simulation lab
+
+Open <http://localhost:3000/simulation> (also linked from the home page and the admin sidebar). It needs no login and no database, and runs entirely in the browser. **All numbers on this page are simulated, not measured.**
+
+1. **Mess digital twin.** Simulates a hostel mess day by day (default: 500 students, 30 days, weekends and holidays) and runs two kitchens on the same students: a *traditional* kitchen that cooks the usual turnout plus a margin, and a *WasteWise* kitchen that cooks for the bookings and learns no-show rates from the face-scan data. It shows kg wasted, money lost, CO₂e, biogas and LPG replaced, and compares the cut in food waste with SDG 12.3 ("halve food waste"). **Replay day by day** animates the month.
+2. **Entry gate queue.** Simulates the lunch rush at the mess gate with face scan vs paper coupons: average and longest wait, longest line, gate capacity, and an animation of the queue.
+3. **Assumptions & sources.** Every number the model uses, with where it comes from.
+
+Move any slider and the model re-runs instantly. The same settings and random seed always give the same result, so a demo is repeatable. Use **Download results (CSV)** and **Save charts as images** to put the output into slides or the report. The model lives in `public/js/sim-engine.js` and is covered by `test/sim.test.js`.
+
 ## How face recognition works
 
 - The browser loads the face-api.js models from this laptop (`/models`) and computes a list of 128 numbers (a "face descriptor") for the face it sees.
@@ -196,10 +207,12 @@ public/
   admin.html    + js/admin.js       admin dashboard
   scanner.html  + js/scanner.js     gate face scanner
   sustainability.html               public dashboard
+  simulation.html + js/simulation.js simulation lab (mess digital twin + gate queue)
+  js/sim-engine.js                  simulation model (also used by the tests)
   report.html                       printable weekly/monthly report
   js/face.js                        face detection and enrolment helpers
 hardware/      optional IR sensor sketch and serial bridge
-test/          automated end-to-end API test
+test/          automated end-to-end API test and simulation tests
 data/          your database (created on first run, not committed)
 ```
 
