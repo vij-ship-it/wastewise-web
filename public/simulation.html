@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulation Lab · WasteWise</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="container-xxl py-3 px-3">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <a href="/" class="d-flex align-items-center gap-2 text-decoration-none text-body"><img src="/img/logo.svg" width="36" height="36" alt=""><span class="brand fs-5">Waste<span class="text-ww">Wise</span> Web</span></a>
+      <span class="badge sim-badge ms-2">SIMULATED DATA</span>
+      <a class="btn btn-sm btn-outline-secondary ms-auto" href="/admin">Admin dashboard</a>
+    </div>
+
+    <div class="hero p-4 mb-3">
+      <h1 class="h3 fw-bold mb-1">Simulation lab</h1>
+      <div class="opacity-75" style="max-width: 760px">What happens in a hostel mess with and without WasteWise? Move the sliders and the model re-runs instantly. Every number on this page is simulated from the assumptions listed in the third tab, not measured in a real mess.</div>
+    </div>
+
+    <ul class="nav nav-pills sim-tabs mb-3" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabMess" type="button">1 · Mess digital twin</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabQueue" type="button">2 · Entry gate queue</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabAssume" type="button">3 · Assumptions &amp; sources</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- ================= MESS DIGITAL TWIN ================= -->
+      <div class="tab-pane fade show active" id="tabMess">
+        <div class="row g-3">
+          <div class="col-xl-3 col-lg-4">
+            <div class="card p-3 sim-controls">
+              <div class="fw-bold mb-1">Mess settings</div>
+              <div class="small-muted mb-3">Traditional kitchen vs WasteWise, same students, same days.</div>
+              <div id="messControls"></div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold mb-1" for="holidays">Holiday / break days</label>
+                <input class="form-control form-control-sm" id="holidays" value="10, 24">
+                <div class="form-text">Day numbers, comma separated. Day 1 is a Monday.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold mb-1" for="seed">Random seed</label>
+                <input type="number" class="form-control form-control-sm" id="seed" value="2025" min="1">
+                <div class="form-text">Same seed and settings always give the same result.</div>
+              </div>
+              <div class="d-grid gap-2">
+                <button class="btn btn-ww" id="replayBtn">▶ Replay day by day</button>
+                <button class="btn btn-outline-secondary btn-sm" id="resetMess">Reset to defaults</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-9 col-lg-8">
+            <div class="row g-3 mb-3" id="messKpis"></div>
+            <div class="card p-3 mb-3 day-card" id="dayCard"></div>
+            <div class="row g-3">
+              <div class="col-xxl-6"><div class="card p-3 h-100"><div class="fw-bold">Food wasted per day</div><div class="small-muted">kg, all four meals, leftovers + plate waste</div><div class="chart-box"><canvas id="cWaste"></canvas></div></div></div>
+              <div class="col-xxl-6"><div class="card p-3 h-100"><div class="fw-bold">Plates cooked vs students who ate</div><div class="small-muted">The gap above the green line is food cooked for nobody</div><div class="chart-box"><canvas id="cPlates"></canvas></div></div></div>
+              <div class="col-xxl-6"><div class="card p-3 h-100"><div class="fw-bold">Total food wasted so far</div><div class="small-muted">kg, running total</div><div class="chart-box"><canvas id="cCum"></canvas></div></div></div>
+              <div class="col-xxl-6"><div class="card p-3 h-100"><div class="fw-bold">How far off the kitchen's estimate was</div><div class="small-muted">Average % error per week. WasteWise learns from every face scan.</div><div class="chart-box"><canvas id="cErr"></canvas></div></div></div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <button class="btn btn-sm btn-outline-ww" id="dlMessCsv">⬇ Download results (CSV)</button>
+              <button class="btn btn-sm btn-outline-ww" id="dlMessPng">⬇ Save charts as images</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= ENTRY GATE QUEUE ================= -->
+      <div class="tab-pane fade" id="tabQueue">
+        <div class="row g-3">
+          <div class="col-xl-3 col-lg-4">
+            <div class="card p-3 sim-controls">
+              <div class="fw-bold mb-1">Gate settings</div>
+              <div class="small-muted mb-3">The lunch rush at the mess entrance.</div>
+              <div id="queueControls"></div>
+              <div class="d-grid gap-2">
+                <button class="btn btn-outline-secondary btn-sm" id="resetQueue">Reset to defaults</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-9 col-lg-8">
+            <div class="row g-3 mb-3" id="queueKpis"></div>
+            <div class="card p-3 mb-3">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <div class="fw-bold">Watch the rush</div>
+                <span class="small-muted" id="qClock"></span>
+                <div class="ms-auto d-flex gap-2 align-items-center">
+                  <select class="form-select form-select-sm" id="qSpeed" style="width: 120px">
+                    <option value="30">30× speed</option><option value="60" selected>60× speed</option><option value="120">120× speed</option>
+                  </select>
+                  <button class="btn btn-sm btn-ww" id="qPlay" style="min-width: 90px">▶ Play</button>
+                </div>
+              </div>
+              <canvas id="qCanvas" class="q-canvas"></canvas>
+              <input type="range" class="form-range mt-2" id="qScrub" min="0" max="100" value="0" aria-label="Time">
+            </div>
+            <div class="card p-3"><div class="fw-bold">Students waiting in line</div><div class="small-muted">Queue length every 30 seconds</div><div class="chart-box"><canvas id="cQueue"></canvas></div></div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <button class="btn btn-sm btn-outline-ww" id="dlQueueCsv">⬇ Download results (CSV)</button>
+              <button class="btn btn-sm btn-outline-ww" id="dlQueuePng">⬇ Save chart as image</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= ASSUMPTIONS ================= -->
+      <div class="tab-pane fade" id="tabAssume">
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="card p-3">
+              <div class="fw-bold mb-2">Numbers the model uses</div>
+              <div class="table-responsive"><table class="table table-sm small mb-0"><thead><tr><th>What</th><th>Default</th><th>Where it comes from</th></tr></thead><tbody id="assumeRows"></tbody></table></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card p-3 mb-3">
+              <div class="fw-bold mb-2">How the mess model works</div>
+              <ol class="small mb-0 ps-3">
+                <li class="mb-1">Each day, each student eats each meal with a chance that depends on the meal, the day of the week and holidays, plus a little day-to-day randomness.</li>
+                <li class="mb-1"><b>Traditional kitchen:</b> cooks the usual weekday turnout plus a safety margin, with a fixed cut on weekends. It has no data for holidays.</li>
+                <li class="mb-1"><b>WasteWise kitchen:</b> cooks for the bookings, minus the no-show rate it has learned, plus an estimate for students not on the app, plus a 5% buffer.</li>
+                <li class="mb-1">After each meal the face scanner reports who really came, so the WasteWise estimates improve over time.</li>
+                <li>Waste = food cooked but not served + plate waste. Plate waste is the same in both kitchens, so the saving comes only from better planning.</li>
+              </ol>
+            </div>
+            <div class="card p-3 mb-3">
+              <div class="fw-bold mb-2">How the gate model works</div>
+              <ol class="small mb-0 ps-3">
+                <li class="mb-1">Students arrive in a rush around the peak minute (bell-shaped arrivals).</li>
+                <li class="mb-1">Each gate serves one student at a time; a student goes to the gate that frees up first.</li>
+                <li>Both methods use the same arrival times, so only the check-in time differs. Failed face scans fall back to a manual check.</li>
+              </ol>
+            </div>
+            <div class="card p-3 sim-limit">
+              <div class="fw-bold mb-1">Limits of this simulation</div>
+              <div class="small">These are typical values, not readings from the RVCE mess. Once WasteWise runs in a real mess, its logged attendance and waste data can replace these defaults to recalibrate the model.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="small-muted text-center mt-4 mb-1">Simulation runs entirely in this browser. Simulated data, not measured.</p>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/chart/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/sim-engine.js"></script>
+  <script src="/js/simulation.js"></script>
+</body>
+</html>
