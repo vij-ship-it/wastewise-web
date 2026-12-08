@@ -2,7 +2,7 @@
 (function () {
   const C = WW.chartColors;
   const TRAD = '#dc2626';          // traditional kitchen / paper coupons
-  const WWC = C.actual;            // WasteWise green
+  const WWC = C.actual;            // MessMate green
   const dark = () => document.documentElement.getAttribute('data-bs-theme') === 'dark';
   const ATE = () => (dark() ? '#e2e8f0' : '#0f172a');
   const $ = (id) => document.getElementById(id);
@@ -72,7 +72,7 @@
   const messDefs = [
     { key: 'students', label: 'Students in the hostel', min: 100, max: 2000, step: 50, value: D.students },
     { key: 'days', label: 'Days to simulate', min: 7, max: 60, value: D.days },
-    { key: 'adoption', label: 'Students using WasteWise', min: 0, max: 100, value: D.adoption * 100, scale: 100, show: pct },
+    { key: 'adoption', label: 'Students using MessMate', min: 0, max: 100, value: D.adoption * 100, scale: 100, show: pct },
     { key: 'noShow', label: 'Booked but did not come', min: 0, max: 30, value: D.noShow * 100, scale: 100, show: pct },
     { key: 'weekendDrop', label: 'Weekend attendance drop', min: 0, max: 60, value: D.weekendDrop * 100, scale: 100, show: pct },
     { key: 'traditionalMargin', label: 'Traditional kitchen safety margin', min: 0, max: 30, value: D.traditionalMargin * 100, scale: 100, show: pct, hint: 'Extra food cooked "just in case".' },
@@ -101,11 +101,11 @@
       : `<span class="badge text-bg-warning">${fmt(r.saved.wastePct / 50 * 100)}% of the way to SDG 12.3's "halve"</span>`;
     $('messKpis').innerHTML =
       kpi('Food waste cut', `<span class="text-ww">${fmt(r.saved.wastePct, 1)}%</span>`, `${fmt(r.trad.wasteKg)} kg → ${fmt(r.ww.wasteKg)} kg in ${r.params.days} days<div class="mt-1">${sdg}</div>`, 'kpi-hero') +
-      kpi('Money saved', rs(r.saved.costRs), `${rs(r.trad.costRs)} wasted traditionally vs ${rs(r.ww.costRs)} with WasteWise`) +
+      kpi('Money saved', rs(r.saved.costRs), `${rs(r.trad.costRs)} wasted traditionally vs ${rs(r.ww.costRs)} with MessMate`) +
       kpi('CO₂e avoided', `${fmt(r.saved.co2eKg / 1000, 1)} t`, `${fmt(r.saved.co2ePct, 1)}% lower climate footprint (SDG 13)`) +
       kpi('Biogas from leftovers', `${fmt(r.ww.biogasM3, 1)} m³`, `≈ ${fmt(r.ww.lpgKg, 1)} kg of LPG replaced (SDG 7)`) +
       kpi('Waste per plate', `${r.trad.gPerPlate} g → ${r.ww.gPerPlate} g`, `Across ${fmt(r.plates)} plates served`) +
-      kpi('Plates short', `${fmt(r.trad.platesShort)} vs ${fmt(r.ww.platesShort)}`, 'Traditional vs WasteWise: times the kitchen had to cook extra');
+      kpi('Plates short', `${fmt(r.trad.platesShort)} vs ${fmt(r.ww.platesShort)}`, 'Traditional vs MessMate: times the kitchen had to cook extra');
 
     // day card
     const d = days[days.length - 1];
@@ -114,7 +114,7 @@
       <div><div class="stat-label">Day ${d.day} of ${r.days.length}</div><div class="fw-bold fs-5">${d.weekday} <span class="badge ${tag}">${d.type}</span></div></div>
       <div><div class="stat-label">Students ate</div><div class="fw-bold fs-5">${fmt(d.actual)}</div><div class="small-muted">${fmt(d.booked)} booked</div></div>
       <div class="day-vs"><div class="stat-label" style="color:${TRAD}">Traditional kitchen</div><div>cooked <b>${fmt(d.trad.prepared)}</b> plates → <b>${fmt(d.trad.wasteKg)} kg</b> wasted</div></div>
-      <div class="day-vs"><div class="stat-label text-ww">WasteWise kitchen</div><div>cooked <b>${fmt(d.ww.prepared)}</b> plates → <b>${fmt(d.ww.wasteKg)} kg</b> wasted</div></div>
+      <div class="day-vs"><div class="stat-label text-ww">MessMate kitchen</div><div>cooked <b>${fmt(d.ww.prepared)}</b> plates → <b>${fmt(d.ww.wasteKg)} kg</b> wasted</div></div>
     </div>`;
 
     const labels = days.map((x) => `D${x.day}`);
@@ -126,17 +126,17 @@
     const data = {
       cWaste: { labels, datasets: [
         { label: 'Traditional kitchen', data: days.map((x) => x.trad.wasteKg), backgroundColor: TRAD, borderRadius: 3 },
-        { label: 'WasteWise', data: days.map((x) => x.ww.wasteKg), backgroundColor: WWC, borderRadius: 3 }] },
+        { label: 'MessMate', data: days.map((x) => x.ww.wasteKg), backgroundColor: WWC, borderRadius: 3 }] },
       cPlates: { labels, datasets: [
         { label: 'Traditional: plates cooked', data: days.map((x) => x.trad.prepared), borderColor: TRAD, borderDash: [6, 4], pointRadius: 0, tension: 0.2 },
-        { label: 'WasteWise: plates cooked', data: days.map((x) => x.ww.prepared), borderColor: WWC, borderWidth: 2.5, pointRadius: 0, tension: 0.2 },
+        { label: 'MessMate: plates cooked', data: days.map((x) => x.ww.prepared), borderColor: WWC, borderWidth: 2.5, pointRadius: 0, tension: 0.2 },
         { label: 'Students who ate', data: days.map((x) => x.actual), borderColor: ATE(), backgroundColor: dark() ? 'rgba(226,232,240,.08)' : 'rgba(15,23,42,.06)', fill: true, pointRadius: 0, tension: 0.2 }] },
       cCum: { labels, datasets: [
         { label: 'Traditional kitchen', data: cum.map((c) => c[0]), borderColor: TRAD, backgroundColor: 'rgba(220,38,38,.10)', fill: true, pointRadius: 0 },
-        { label: 'WasteWise', data: cum.map((c) => c[1]), borderColor: WWC, backgroundColor: 'rgba(27,122,78,.15)', fill: true, pointRadius: 0 }] },
+        { label: 'MessMate', data: cum.map((c) => c[1]), borderColor: WWC, backgroundColor: 'rgba(27,122,78,.15)', fill: true, pointRadius: 0 }] },
       cErr: { labels: weeks.map((w) => 'Week ' + w.week), datasets: [
         { label: 'Traditional kitchen', data: weeks.map((w) => w.tradErrorPct), backgroundColor: TRAD, borderRadius: 4 },
-        { label: 'WasteWise', data: weeks.map((w) => w.wwErrorPct), backgroundColor: WWC, borderRadius: 4 }] },
+        { label: 'MessMate', data: weeks.map((w) => w.wwErrorPct), backgroundColor: WWC, borderRadius: 4 }] },
     };
     const yTitle = { cWaste: 'kg wasted', cPlates: 'plates per day', cCum: 'kg wasted (total)', cErr: '% error' };
     Object.keys(data).forEach((id) => {
@@ -193,10 +193,10 @@
   $('holidays').addEventListener('change', () => runMess(messUI.read()));
   $('seed').addEventListener('change', () => runMess(messUI.read()));
   $('resetMess').addEventListener('click', () => { $('holidays').value = D.holidays.join(', '); $('seed').value = D.seed; messUI.reset(); });
-  $('dlMessCsv').addEventListener('click', () => download('wastewise-mess-simulation.csv', WWSim.messCsv(mess)));
+  $('dlMessCsv').addEventListener('click', () => download('messmate-mess-simulation.csv', WWSim.messCsv(mess)));
   $('dlMessPng').addEventListener('click', () => {
     const names = { cWaste: 'daily-waste', cPlates: 'plates-vs-ate', cCum: 'cumulative-waste', cErr: 'forecast-error' };
-    Object.keys(names).forEach((id, i) => setTimeout(() => savePng(charts[id], `wastewise-sim-${names[id]}.png`), i * 300));
+    Object.keys(names).forEach((id, i) => setTimeout(() => savePng(charts[id], `messmate-sim-${names[id]}.png`), i * 300));
   });
   runMess(messUI.read());
 
@@ -239,7 +239,7 @@
     const labels = f.timeline.map((p) => clock(p.t));
     const ds = [
       { label: 'Paper coupons', data: c.timeline.map((p) => p.q), borderColor: TRAD, backgroundColor: 'rgba(220,38,38,.10)', fill: true, pointRadius: 0, tension: 0.25 },
-      { label: 'Face scan (WasteWise)', data: f.timeline.map((p) => p.q), borderColor: WWC, backgroundColor: 'rgba(27,122,78,.18)', fill: true, pointRadius: 0, tension: 0.25 },
+      { label: 'Face scan (MessMate)', data: f.timeline.map((p) => p.q), borderColor: WWC, backgroundColor: 'rgba(27,122,78,.18)', fill: true, pointRadius: 0, tension: 0.25 },
     ];
     if (qChart) { qChart.data.labels = labels; qChart.data.datasets = ds; qChart.update('none'); }
     else {
@@ -313,7 +313,7 @@
     };
     panel(queue.coupon, 4, 'Paper coupons / register', TRAD);
     ctx.strokeStyle = 'rgba(148,163,184,.4)'; ctx.beginPath(); ctx.moveTo(0, 150); ctx.lineTo(W, 150); ctx.stroke();
-    panel(queue.face, 156, 'WasteWise face scan', WWC);
+    panel(queue.face, 156, 'MessMate face scan', WWC);
     $('qClock').textContent = `Lunch rush · ${clock(qT)}`;
     $('qScrub').value = Math.round(qT / qEnd * 100);
     if (qChart) qChart.draw();
@@ -339,8 +339,8 @@
 
   const queueUI = renderSliders('queueControls', queueDefs, runQueue);
   $('resetQueue').addEventListener('click', () => queueUI.reset());
-  $('dlQueueCsv').addEventListener('click', () => download('wastewise-gate-queue-simulation.csv', WWSim.queueCsv(queue)));
-  $('dlQueuePng').addEventListener('click', () => savePng(qChart, 'wastewise-sim-gate-queue.png'));
+  $('dlQueueCsv').addEventListener('click', () => download('messmate-gate-queue-simulation.csv', WWSim.queueCsv(queue)));
+  $('dlQueuePng').addEventListener('click', () => savePng(qChart, 'messmate-sim-gate-queue.png'));
   qT = 0;
   runQueue(queueUI.read());
 
@@ -350,11 +350,11 @@
   const A = [
     ['Share of students at each meal (weekday)', 'Breakfast 65%, Lunch 85%, Snacks 50%, Dinner 85%', 'Typical hostel pattern; replace with the mess register once data is logged'],
     ['Food per plate', 'Breakfast 0.30 kg, Lunch 0.45 kg, Snacks 0.15 kg, Dinner 0.45 kg', 'Typical Indian mess portions (assumption)'],
-    ['Plate waste (food left on the plate)', `${D.plateWaste * 100}% of each plate`, 'Assumption; same for both kitchens so it does not favour WasteWise'],
+    ['Plate waste (food left on the plate)', `${D.plateWaste * 100}% of each plate`, 'Assumption; same for both kitchens so it does not favour MessMate'],
     ['Weekend attendance drop', `${D.weekendDrop * 100}%`, 'Assumption; the report notes turnout falls on weekends, holidays and breaks'],
     ['Holiday attendance drop', `${D.holidayDrop * 100}%`, 'Assumption'],
     ['Traditional kitchen', `Usual turnout + ${D.traditionalMargin * 100}% margin, ${D.traditionalWeekendCut * 100}% less on weekends`, 'Models a kitchen that plans from experience, with no booking data'],
-    ['WasteWise kitchen buffer', `${D.safetyBuffer * 100}% on top of the forecast`, 'Design choice to avoid running short'],
+    ['MessMate kitchen buffer', `${D.safetyBuffer * 100}% on top of the forecast`, 'Design choice to avoid running short'],
     ['Students who book but do not come', `${D.noShow * 100}%`, 'Assumption; learned from face-scan data as the simulation runs'],
     ['App users who forget to book', `${D.forgetToBook * 100}%`, 'Assumption; they are let in through manual check-in'],
     ['Cost per plate', `₹${D.costPerPlate}`, 'Ingredients + fuel + labour, typical hostel mess (assumption)'],

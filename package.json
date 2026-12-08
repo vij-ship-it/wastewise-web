@@ -1,7 +1,7 @@
 {
   "name": "wastewise-web",
   "version": "1.0.0",
-  "description": "WasteWise Web: meal pre-booking, face-recognition mess entry and food-waste analytics that runs fully on a laptop",
+  "description": "MessMate: meal pre-booking, face-recognition mess entry and food-waste analytics that runs fully on a laptop",
   "main": "server/index.js",
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
@@ -9,7 +9,7 @@
     "reset": "node --disable-warning=ExperimentalWarning server/seed.js --reset",
     "test": "node --disable-warning=ExperimentalWarning --test test/api.test.js test/sim.test.js"
   },
-  "author": "WasteWise team, RVCE",
+  "author": "MessMate team, RVCE",
   "license": "MIT",
   "dependencies": {
     "@vladmandic/face-api": "^1.7.15",

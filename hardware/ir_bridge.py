@@ -1,4 +1,4 @@
-"""Optional: forwards IN/OUT lines from the Arduino IR sensor to WasteWise.
+"""Optional: forwards IN/OUT lines from the Arduino IR sensor to MessMate.
 
     pip install pyserial
     python ir_bridge.py COM3            (Windows; check the port in Arduino IDE)
@@ -26,7 +26,7 @@ def send(direction):
         urllib.request.urlopen(req, timeout=3).read()
         print("sent", direction)
     except Exception as exc:  # keep running even if the server is restarting
-        print("could not reach WasteWise:", exc)
+        print("could not reach MessMate:", exc)
 
 
 def main():

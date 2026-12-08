@@ -1,8 +1,8 @@
-// WasteWise Web: local server. Run with `npm start`, then open http://localhost:3000
+// MessMate: local server. Run with `npm start`, then open http://localhost:3000
 const major = Number(process.versions.node.split('.')[0]);
 const minor = Number(process.versions.node.split('.')[1]);
 if (major < 22 || (major === 22 && minor < 13)) {
-  console.error(`\nWasteWise needs Node.js 22.13 or newer (you have ${process.versions.node}).`);
+  console.error(`\nMessMate needs Node.js 22.13 or newer (you have ${process.versions.node}).`);
   console.error('Install the current LTS version from https://nodejs.org and try again.\n');
   process.exit(1);
 }
@@ -784,7 +784,7 @@ admin.get('/report.csv', wrap((req, res) => {
   const { rows } = reportData(from, to);
   const head = ['date', 'meal', 'expected', 'booked', 'guests', 'actual', 'actual_students', 'actual_guests', 'no_shows', 'leftover_estimate_kg', 'prepared_kg', 'wasted_kg', 'biogas_m3'];
   const csv = [head.join(',')].concat(rows.map((r) => head.map((h) => r[h] ?? '').join(','))).join('\n');
-  res.setHeader('Content-Disposition', `attachment; filename="wastewise-report-${from}-to-${to}.csv"`);
+  res.setHeader('Content-Disposition', `attachment; filename="messmate-report-${from}-to-${to}.csv"`);
   res.type('text/csv').send(csv);
 }));
 
@@ -841,7 +841,7 @@ const PORT = Number(process.env.PORT) || 3000;
 if (require.main === module) {
   app.listen(PORT, () => {
     const lan = Object.values(os.networkInterfaces()).flat().find((i) => i && i.family === 'IPv4' && !i.internal);
-    console.log('\n  WasteWise Web is running');
+    console.log('\n  MessMate is running');
     console.log(`  Student portal:   http://localhost:${PORT}`);
     console.log(`  Admin dashboard:  http://localhost:${PORT}/admin`);
     console.log(`  Face scanner:     http://localhost:${PORT}/scanner`);

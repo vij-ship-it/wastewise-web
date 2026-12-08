@@ -1,7 +1,7 @@
 // Optional: IR beam-break headcount sensor at the mess door (from the EL poster).
 // Wire an IR obstacle/beam sensor OUT pin to D2 (entry) and, optionally, a second one to D3 (exit).
 // Each time someone breaks the beam, the board prints IN or OUT over USB serial.
-// ir_bridge.py (in this folder) reads those lines and sends them to WasteWise on the laptop.
+// ir_bridge.py (in this folder) reads those lines and sends them to MessMate on the laptop.
 
 const int ENTRY_PIN = 2;
 const int EXIT_PIN = 3;

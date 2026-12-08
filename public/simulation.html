@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simulation Lab · WasteWise</title>
+  <title>Simulation Lab · MessMate</title>
   <link rel="icon" href="/img/logo.svg">
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/app.css">
@@ -10,14 +10,14 @@
 <body>
   <div class="container-xxl py-3 px-3">
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-      <a href="/" class="d-flex align-items-center gap-2 text-decoration-none text-body"><img src="/img/logo.svg" width="36" height="36" alt=""><span class="brand fs-5">Waste<span class="text-ww">Wise</span> Web</span></a>
+      <a href="/" class="d-flex align-items-center gap-2 text-decoration-none text-body"><img src="/img/logo.svg" width="36" height="36" alt=""><span class="brand fs-5">Mess<span class="text-ww">Mate</span></span></a>
       <span class="badge sim-badge ms-2">SIMULATED DATA</span>
       <a class="btn btn-sm btn-outline-secondary ms-auto" href="/admin">Admin dashboard</a>
     </div>
 
     <div class="hero p-4 mb-3">
       <h1 class="h3 fw-bold mb-1">Simulation lab</h1>
-      <div class="opacity-75" style="max-width: 760px">What happens in a hostel mess with and without WasteWise? Move the sliders and the model re-runs instantly. Every number on this page is simulated from the assumptions listed in the third tab, not measured in a real mess.</div>
+      <div class="opacity-75" style="max-width: 760px">What happens in a hostel mess with and without MessMate? Move the sliders and the model re-runs instantly. Every number on this page is simulated from the assumptions listed in the third tab, not measured in a real mess.</div>
     </div>
 
     <ul class="nav nav-pills sim-tabs mb-3" role="tablist">
@@ -33,7 +33,7 @@
           <div class="col-xl-3 col-lg-4">
             <div class="card p-3 sim-controls">
               <div class="fw-bold mb-1">Mess settings</div>
-              <div class="small-muted mb-3">Traditional kitchen vs WasteWise, same students, same days.</div>
+              <div class="small-muted mb-3">Traditional kitchen vs MessMate, same students, same days.</div>
               <div id="messControls"></div>
               <div class="mb-2">
                 <label class="form-label small fw-semibold mb-1" for="holidays">Holiday / break days</label>
@@ -59,7 +59,7 @@
               <div class="col-xxl-6"><div class="card p-3 h-100"><div class="fw-bold">Food wasted per day</div><div class="small-muted">kg, all four meals, leftovers + plate waste</div><div class="chart-box"><canvas id="cWaste"></canvas></div></div></div>
               <div class="col-xxl-6"><div class="card p-3 h-100"><div class="fw-bold">Plates cooked vs students who ate</div><div class="small-muted">The gap above the green line is food cooked for nobody</div><div class="chart-box"><canvas id="cPlates"></canvas></div></div></div>
               <div class="col-xxl-6"><div class="card p-3 h-100"><div class="fw-bold">Total food wasted so far</div><div class="small-muted">kg, running total</div><div class="chart-box"><canvas id="cCum"></canvas></div></div></div>
-              <div class="col-xxl-6"><div class="card p-3 h-100"><div class="fw-bold">How far off the kitchen's estimate was</div><div class="small-muted">Average % error per week. WasteWise learns from every face scan.</div><div class="chart-box"><canvas id="cErr"></canvas></div></div></div>
+              <div class="col-xxl-6"><div class="card p-3 h-100"><div class="fw-bold">How far off the kitchen's estimate was</div><div class="small-muted">Average % error per week. MessMate learns from every face scan.</div><div class="chart-box"><canvas id="cErr"></canvas></div></div></div>
             </div>
             <div class="d-flex flex-wrap gap-2 mt-3">
               <button class="btn btn-sm btn-outline-ww" id="dlMessCsv">⬇ Download results (CSV)</button>
@@ -122,8 +122,8 @@
               <ol class="small mb-0 ps-3">
                 <li class="mb-1">Each day, each student eats each meal with a chance that depends on the meal, the day of the week and holidays, plus a little day-to-day randomness.</li>
                 <li class="mb-1"><b>Traditional kitchen:</b> cooks the usual weekday turnout plus a safety margin, with a fixed cut on weekends. It has no data for holidays.</li>
-                <li class="mb-1"><b>WasteWise kitchen:</b> cooks for the bookings, minus the no-show rate it has learned, plus an estimate for students not on the app, plus a 5% buffer.</li>
-                <li class="mb-1">After each meal the face scanner reports who really came, so the WasteWise estimates improve over time.</li>
+                <li class="mb-1"><b>MessMate kitchen:</b> cooks for the bookings, minus the no-show rate it has learned, plus an estimate for students not on the app, plus a 5% buffer.</li>
+                <li class="mb-1">After each meal the face scanner reports who really came, so the MessMate estimates improve over time.</li>
                 <li>Waste = food cooked but not served + plate waste. Plate waste is the same in both kitchens, so the saving comes only from better planning.</li>
               </ol>
             </div>
@@ -137,7 +137,7 @@
             </div>
             <div class="card p-3 sim-limit">
               <div class="fw-bold mb-1">Limits of this simulation</div>
-              <div class="small">These are typical values, not readings from the RVCE mess. Once WasteWise runs in a real mess, its logged attendance and waste data can replace these defaults to recalibrate the model.</div>
+              <div class="small">These are typical values, not readings from the RVCE mess. Once MessMate runs in a real mess, its logged attendance and waste data can replace these defaults to recalibrate the model.</div>
             </div>
           </div>
         </div>
