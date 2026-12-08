@@ -1,4 +1,4 @@
-# WasteWise Web
+# MessMate
 
 **Smart food-waste reduction for college messes.** Students pre-book their meals, walk in through a face-recognition scanner at the mess gate, and the warden sees live headcount, expected vs actual attendance, waste, biogas and slurry in one dashboard.
 
@@ -6,6 +6,8 @@ Everything runs **on your laptop**: a small Node.js server, a local SQLite datab
 
 RVCE Experiential Learning project, Sustainability & Environment theme.
 Team: Vijaysurya B S (1RV25EC239), Vinayak Basavaraj Hokrani (1RV25EC240), Sudhanva Rao CA (1RV25EC216), Anukruth M L (RVCE26BCS826).
+
+> The project was renamed from **WasteWise Web** to **MessMate**. The GitHub repository, the `wastewise-web` folder, the `data/wastewise.db` file and the default scanner key keep the old name, so existing installs and the IR bridge keep working.
 
 ---
 
@@ -139,7 +141,7 @@ The poster describes an IR beam sensor at the door. That's supported as an extra
 
 Open <http://localhost:3000/simulation> (also linked from the home page and the admin sidebar). It needs no login and no database, and runs entirely in the browser. **All numbers on this page are simulated, not measured.**
 
-1. **Mess digital twin.** Simulates a hostel mess day by day (default: 500 students, 30 days, weekends and holidays) and runs two kitchens on the same students: a *traditional* kitchen that cooks the usual turnout plus a margin, and a *WasteWise* kitchen that cooks for the bookings and learns no-show rates from the face-scan data. It shows kg wasted, money lost, CO₂e, biogas and LPG replaced, and compares the cut in food waste with SDG 12.3 ("halve food waste"). **Replay day by day** animates the month.
+1. **Mess digital twin.** Simulates a hostel mess day by day (default: 500 students, 30 days, weekends and holidays) and runs two kitchens on the same students: a *traditional* kitchen that cooks the usual turnout plus a margin, and a *MessMate* kitchen that cooks for the bookings and learns no-show rates from the face-scan data. It shows kg wasted, money lost, CO₂e, biogas and LPG replaced, and compares the cut in food waste with SDG 12.3 ("halve food waste"). **Replay day by day** animates the month.
 2. **Entry gate queue.** Simulates the lunch rush at the mess gate with face scan vs paper coupons: average and longest wait, longest line, gate capacity, and an animation of the queue.
 3. **Assumptions & sources.** Every number the model uses, with where it comes from.
 
@@ -183,7 +185,7 @@ All data lives in `data/wastewise.db` (plus uploaded complaint photos in `data/u
 
 ## Troubleshooting
 
-- **"WasteWise needs Node.js 22.13 or newer"**: install the current LTS from nodejs.org, close and reopen the terminal, and check with `node -v`.
+- **"MessMate needs Node.js 22.13 or newer"**: install the current LTS from nodejs.org, close and reopen the terminal, and check with `node -v`.
 - **`npm` is not recognised (Windows)**: close and reopen Command Prompt after installing Node.js, or restart the laptop.
 - **Camera doesn't start**: make sure you opened `http://localhost:3000` (not the 192.168… address), allow camera access in the browser, and close other apps that use the webcam (Zoom, Teams, Camera app). On Mac, also allow the browser in **System Settings → Privacy & Security → Camera**.
 - **"Port 3000 is already in use"**: another copy is running. Close it, or use a different port as shown above.

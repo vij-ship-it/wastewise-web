@@ -1,4 +1,4 @@
-// WasteWise simulation engine.
+// MessMate simulation engine.
 // Pure functions, no DOM: runs in the browser (window.WWSim) and in Node (require) for tests.
 // Every number here is SIMULATED from the assumptions below, not measured mess data.
 (function (root, factory) {
@@ -47,7 +47,7 @@
     seed: 2025,
     students: 500,            // hostel strength
     days: 30,                 // length of the run; day 1 is a Monday
-    adoption: 0.85,           // share of students who use WasteWise to book
+    adoption: 0.85,           // share of students who use MessMate to book
     noShow: 0.08,             // share of bookings where the student does not turn up
     forgetToBook: 0.03,       // share of app users who eat without booking (walk-in)
     weekendDrop: 0.35,        // attendance drop on Saturday and Sunday
@@ -55,11 +55,11 @@
     holidays: [10, 24],       // day numbers that are holidays
     traditionalMargin: 0.10,  // traditional kitchen cooks the usual weekday turnout of each meal + this margin
     traditionalWeekendCut: 0.15, // ...and from experience cooks this much less on weekends (it has no data for holidays)
-    safetyBuffer: 0.05,       // WasteWise kitchen adds this extra on top of its forecast
+    safetyBuffer: 0.05,       // MessMate kitchen adds this extra on top of its forecast
     portionScale: 1,          // multiplies the kg per plate of every meal
     plateWaste: 0.12,         // share of each served plate left uneaten (same in both scenarios)
     costPerPlate: 40,         // ₹ per plate: ingredients + fuel + labour
-    toBiogas: 1,              // share of WasteWise food waste sent to the biogas digester
+    toBiogas: 1,              // share of MessMate food waste sent to the biogas digester
     // conversion factors (same defaults as the app's Settings page)
     embodiedCo2ePerKg: 2.5,   // kg CO2e emitted to produce 1 kg of food (FAO 2013: 3.3 Gt CO2e / 1.3 Gt wasted)
     landfillCo2ePerKg: 1.9,   // kg CO2e from 1 kg of food waste in landfill (methane)
@@ -79,7 +79,7 @@
     const Nn = N - Na;                       // students not on the app
     const holidays = new Set((o.holidays || []).map(Number));
 
-    // what the WasteWise kitchen has learned so far (starts from a rough guess, improves every meal)
+    // what the MessMate kitchen has learned so far (starts from a rough guess, improves every meal)
     const learnedNoShow = MEALS.map(() => 0.10);
     const learnedRatio = MEALS.map((m) => ({ weekday: 0.8, weekend: 0.6, holiday: 0.4 }));
     const ALPHA = 0.3;
@@ -106,7 +106,7 @@
 
         // traditional kitchen: usual turnout + a margin, a fixed cut on weekends, no booking data
         const tradPrepared = Math.round(N * m.base * (1 + o.traditionalMargin) * (type === 'weekend' ? 1 - o.traditionalWeekendCut : 1));
-        // WasteWise kitchen: bookings minus expected no-shows, plus a forecast for non-users, plus a small buffer
+        // MessMate kitchen: bookings minus expected no-shows, plus a forecast for non-users, plus a small buffer
         const forecast = booked * (1 - learnedNoShow[i]) + Nn * learnedRatio[i][type] + Na * o.forgetToBook * p;
         const wwPrepared = Math.round(forecast * (1 + o.safetyBuffer));
 
@@ -269,14 +269,14 @@
   // ---------- CSV helpers ----------
   function messCsv(res) {
     const head = ['day', 'weekday', 'day_type', 'meal', 'students_ate', 'bookings', 'no_shows', 'walk_ins',
-      'traditional_prepared', 'traditional_waste_kg', 'wastewise_prepared', 'wastewise_waste_kg', 'wastewise_short_plates'];
+      'traditional_prepared', 'traditional_waste_kg', 'messmate_prepared', 'messmate_waste_kg', 'messmate_short_plates'];
     const rows = [head.join(',')];
     res.days.forEach((d) => d.meals.forEach((m) => rows.push([d.day, d.weekday, d.type, m.meal, m.actual, m.booked, m.noShows, m.walkIns,
       m.trad.prepared, r2(m.trad.wasteKg), m.ww.prepared, r2(m.ww.wasteKg), m.ww.short].join(','))));
-    return '# SIMULATED DATA - WasteWise mess digital twin (not measured)\n' + rows.join('\n') + '\n';
+    return '# SIMULATED DATA - MessMate mess digital twin (not measured)\n' + rows.join('\n') + '\n';
   }
   function queueCsv(res) {
-    const rows = ['# SIMULATED DATA - WasteWise entry gate queue (not measured)', 'metric,face_scan,paper_coupon'];
+    const rows = ['# SIMULATED DATA - MessMate entry gate queue (not measured)', 'metric,face_scan,paper_coupon'];
     [['avg_wait_sec', 'avgWaitSec'], ['p95_wait_sec', 'p95WaitSec'], ['max_wait_sec', 'maxWaitSec'], ['max_queue_length', 'maxQueue'],
       ['minutes_to_clear', 'clearMin'], ['students_per_min', 'perMinute'], ['capacity_per_min', 'capacityPerMin']]
       .forEach(([n, k]) => rows.push(`${n},${res.face[k]},${res.coupon[k]}`));

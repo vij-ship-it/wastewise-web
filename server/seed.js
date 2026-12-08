@@ -108,7 +108,7 @@ insC.run(ids[12], 'Hygiene', 'Water dispenser near counter 2 is leaking.', 'in_p
 insC.run(ids[20], 'Booking', 'I booked dinner but the scanner said no booking.', 'open', null, `${T.addDays(today, -1)} 20:15:00`);
 
 const insN = db.prepare('INSERT INTO announcements(title, body, kind, created_at) VALUES(?,?,?,?)');
-insN.run('Welcome to WasteWise Web', 'Please book your meals at least 2 hours in advance. Every plate you skip without booking saves food!', 'info', `${start} 08:00:00`);
+insN.run('Welcome to MessMate', 'Please book your meals at least 2 hours in advance. Every plate you skip without booking saves food!', 'info', `${start} 08:00:00`);
 insN.run('Special dinner on Friday', 'Festival special: Veg biryani, paneer tikka and gulab jamun this Friday. Book early!', 'special', `${T.addDays(today, -2)} 10:00:00`);
 db.exec('COMMIT');
 

@@ -259,7 +259,7 @@ $('notifBtn').addEventListener('click', async () => {
   if (!('Notification' in window)) return WW.toast('This browser does not support notifications', 'error');
   const p = await Notification.requestPermission();
   WW.toast(p === 'granted' ? 'Notifications on' : 'Notifications were blocked in the browser', p === 'granted' ? 'success' : 'warning');
-  if (p === 'granted') new Notification('WasteWise reminders are on', { body: 'We will remind you before bookings close and meals end.', icon: '/img/logo.svg' });
+  if (p === 'granted') new Notification('MessMate reminders are on', { body: 'We will remind you before bookings close and meals end.', icon: '/img/logo.svg' });
 });
 
 init();

@@ -23,7 +23,7 @@ test('mess twin: every plate is accounted for', () => {
   assert.strictEqual(r.days[5].type, 'weekend');
 });
 
-test('mess twin: WasteWise wastes less than the traditional kitchen with default settings', () => {
+test('mess twin: MessMate wastes less than the traditional kitchen with default settings', () => {
   const r = S.runMess();
   assert.ok(r.ww.wasteKg < r.trad.wasteKg);
   assert.ok(r.saved.wastePct > 20 && r.saved.wastePct < 80, `reduction ${r.saved.wastePct}% should be realistic`);
